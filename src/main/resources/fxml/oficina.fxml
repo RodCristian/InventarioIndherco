@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" spacing="8">
+    <HBox spacing="8">
+        <TextField fx:id="txtNombre" promptText="Nombre producto"/>
+        <TextField fx:id="txtUnidad" promptText="Unidad (unid, kg, etc.)"/>
+        <TextField fx:id="txtStockMin" promptText="Stock mínimo"/>
+        <Button text="Agregar" onAction="#agregarProducto"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtFiltro" promptText="Filtrar por nombre"/>
+    </HBox>
+    <TableView fx:id="tabla">
+        <columns>
+            <TableColumn text="ID" fx:id="colId"/>
+            <TableColumn text="Nombre" fx:id="colNombre"/>
+            <TableColumn text="Unidad" fx:id="colUnidad"/>
+            <TableColumn text="Stock Mín" fx:id="colStockMin"/>
+            <TableColumn text="Activo" fx:id="colActivo"/>
+        </columns>
+    </TableView>
+</VBox>

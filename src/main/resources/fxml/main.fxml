@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cliente.inventario.ui.controllers.MainController">
+    <top>
+        <ToolBar>
+            <Button text="Oficina" onAction="#showOficina"/>
+            <Button text="Planta" onAction="#showPlanta"/>
+            <Button text="Generar Cierre Hoy" onAction="#generarCierre"/>
+            <Button text="Reporte Mensual (PDF)" onAction="#reporteMensual"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="InventarioApp"/>
+        </ToolBar>
+    </top>
+    <center>
+        <StackPane fx:id="content" padding="10">
+            <Label text="Selecciona una opción en la barra superior."/>
+        </StackPane>
+    </center>
+</BorderPane>

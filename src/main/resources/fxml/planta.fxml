@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" spacing="8">
+    <HBox spacing="8">
+        <ComboBox fx:id="cmbProducto"/>
+        <TextField fx:id="txtCantidad" promptText="Cantidad"/>
+        <ComboBox fx:id="cmbTipo"/>
+        <TextField fx:id="txtObs" promptText="Observación"/>
+        <Button text="Registrar" onAction="#registrar"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblSaldo" text="Saldo: 0"/>
+    </HBox>
+</VBox>

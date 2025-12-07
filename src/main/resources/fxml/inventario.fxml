@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cliente.inventario.ui.controllers.InventarioController"
+            prefWidth="1200" prefHeight="750"
+            styleClass="theme-warm">
+
+    <!-- TOP BAR -->
+    <top>
+        <ToolBar>
+            <Label text="Inventario" styleClass="topbar-title"/>
+            <Separator orientation="VERTICAL"/>
+
+            <!-- Buscador -->
+            <HBox spacing="6" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtFiltro"
+                           promptText="Nombre de producto..."
+                           prefWidth="280"/>
+                <Button fx:id="btnLimpiarFiltro"
+                        text="✕"
+                        focusTraversable="false"
+                        styleClass="btn-ghost">
+                    <tooltip>
+                        <Tooltip text="Limpiar filtro"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <!-- Acciones -->
+            <Button fx:id="btnCierreHoy"
+                    text="Cerrar día (todos)"
+                    onAction="#generarCierreHoy"
+                    styleClass="btn-primary"
+                    minWidth="160"/>
+
+            <Button fx:id="btnPdfMensual"
+                    text="PDF mensual"
+                    onAction="#generarPdfMensual"
+                    minWidth="120"/>
+        </ToolBar>
+    </top>
+
+    <!-- CENTRO -->
+    <center>
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets top="10" right="12" bottom="10" left="12"/>
+            </padding>
+
+            <!-- PRODUCTOS: ocupa buena parte del alto -->
+            <TitledPane text="Productos" expanded="true" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox spacing="8" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tablaProductos"
+                                   VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn text="ID"
+                                             fx:id="colId"
+                                             prefWidth="80"
+                                             styleClass="col-center"/>
+                                <TableColumn text="Nombre"
+                                             fx:id="colNombre"
+                                             prefWidth="650"/>
+                                <TableColumn text="Stock real"
+                                             fx:id="colStockReal"
+                                             prefWidth="200"
+                                             styleClass="col-center"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <!-- MOVIMIENTOS: ancho, sin que se corten textos -->
+            <TitledPane text="Movimientos (producción / ingreso / consumo / despacho)" expanded="true">
+                <content>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <padding>
+                            <Insets top="8" right="6" bottom="8" left="6"/>
+                        </padding>
+
+                        <Label text="Producto:"/>
+                        <ComboBox fx:id="cmbProducto"
+                                  prefWidth="220"/>
+
+                        <Label text="Tipo:"/>
+                        <ComboBox fx:id="cmbTipo"
+                                  prefWidth="170"/>
+
+                        <Label text="Cantidad:"/>
+                        <TextField fx:id="txtCantidad"
+                                   prefWidth="100"/>
+
+                        <TextField fx:id="txtObs"
+                                   promptText="Observación"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <Button text="Registrar"
+                                onAction="#registrarMovimiento"
+                                styleClass="btn-primary"
+                                minWidth="110"/>
+
+                        <Button text="Deshacer último"
+                                onAction="#deshacerUltimo"
+                                styleClass="btn-danger"
+                                minWidth="140"/>
+
+                        <Label fx:id="lblStock"
+                               text="Stock real: -"
+                               styleClass="stock-badge"/>
+                    </HBox>
+                </content>
+            </TitledPane>
+
+            <!-- RESUMEN DIARIO (pequeño, no crece) -->
+            <TitledPane text="Resumen diario (solo visual)" expanded="false">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="6" right="8" bottom="8" left="8"/>
+                        </padding>
+                        <Label fx:id="lblResumenDia"
+                               text="Selecciona un producto para ver el resumen del día."/>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <!-- MOVIMIENTOS RECIENTES: también ocupa alto disponible -->
+            <TitledPane text="Movimientos recientes" expanded="true" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox spacing="6" VBox.vgrow="ALWAYS">
+                        <TableView fx:id="tablaRecientes"
+                                   VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colFecha"
+                                             text="Fecha/Hora"
+                                             prefWidth="260"/>
+                                <TableColumn fx:id="colTipo"
+                                             text="Tipo"
+                                             prefWidth="200"
+                                             styleClass="col-center"/>
+                                <TableColumn fx:id="colCantidad"
+                                             text="Cantidad"
+                                             prefWidth="140"
+                                             styleClass="col-center"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+        </VBox>
+    </center>
+
+    <!-- STATUS BAR -->
+    <bottom>
+        <HBox spacing="8"
+              alignment="CENTER_LEFT"
+              styleClass="statusbar">
+            <padding>
+                <Insets top="8" right="10" bottom="8" left="10"/>
+            </padding>
+            <Label text="Estado:"/>
+            <Label fx:id="statusBar" text="Listo."/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="piTrabajo"
+                               visible="false"
+                               prefWidth="18"
+                               prefHeight="18"/>
+        </HBox>
+    </bottom>
+</BorderPane>

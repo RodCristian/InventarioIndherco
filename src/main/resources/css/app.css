@@ -1,0 +1,431 @@
+/* =========
+   LOOKED-UP COLORS (OK en JavaFX)
+   ========= */
+.root {
+  /* Colores (sí son soportados como looked-up colors) */
+  -color-bg:        #f8fafc; /* slate-50 */
+  -color-surface:   #ffffff;
+  -color-border:    #e2e8f0;
+  -color-text:      #0f172a; /* slate-900 */
+  -color-muted:     #64748b; /* slate-500 */
+  -color-accent:    #d97706; /* amber-600 */
+  -color-accent-2:  #92400e; /* amber-800 */
+  -color-success:   #16a34a; /* green-600 */
+  -color-danger:    #b91c1c; /* red-700 */
+}
+
+/* =========
+   BASE
+   ========= */
+* { -fx-font-family: "Segoe UI", "Inter", "Roboto", system-ui, sans-serif; }
+.label { -fx-text-fill: -color-text; }
+.border-pane, .vbox, .hbox { -fx-background-color: -color-bg; }
+
+/* =========
+   TOOLBAR / TOPBAR
+   ========= */
+.tool-bar {
+  -fx-background-color: linear-gradient(to bottom, derive(-color-surface, 3%), -color-surface);
+  -fx-border-color: -color-border;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 10 12;
+}
+.topbar-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+
+/* =========
+   BUTTONS
+   ========= */
+.button {
+  -fx-background-radius: 10;
+  -fx-padding: 8 14;
+  -fx-background-color: #eef2f7;
+  -fx-text-fill: -color-text;
+  -fx-cursor: hand;
+}
+.button:hover   { -fx-background-color: #e6ebf2; }
+.button:pressed { -fx-background-color: #dfe5ee; }
+
+.btn-primary        { -fx-background-color: -color-accent; -fx-text-fill: white; }
+.btn-primary:hover  { -fx-background-color: derive(-color-accent, -10%); }
+.btn-primary:pressed{ -fx-background-color: -color-accent-2; }
+
+.btn-danger        { -fx-background-color: -color-danger; -fx-text-fill: white; }
+.btn-danger:hover  { -fx-background-color: derive(-color-danger, -10%); }
+
+.btn-ghost {
+  -fx-background-color: transparent;
+  -fx-text-fill: -color-muted;
+  -fx-border-color: transparent;
+}
+.btn-ghost:hover { -fx-background-color: rgba(100,116,139,0.08); }
+
+/* =========
+   TEXTFIELDS / COMBOS
+   ========= */
+.text-field, .combo-box-base {
+  -fx-background-color: -color-surface;
+  -fx-background-radius: 10;
+  -fx-border-color: -color-border;
+  -fx-border-radius: 10;
+  -fx-padding: 8 10;
+}
+.text-field:focused, .combo-box-base:focused {
+  -fx-border-color: -color-accent;
+  /* Aplicar sombra directamente (no por variable) */
+  -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.12), 10, 0.2, 0, 4);
+}
+
+/* =========
+   TITLED PANES
+   ========= */
+.titled-pane { -fx-background-color: transparent; }
+
+.titled-pane > .title {
+  -fx-background-color: -color-surface;
+  -fx-padding: 10 12;
+  -fx-border-color: -color-border;
+  -fx-border-width: 1;
+  -fx-background-radius: 10 10 0 0;
+  -fx-border-radius: 10 10 0 0;
+  -fx-font-weight: bold;
+}
+.titled-pane > *.content {
+  -fx-background-color: -color-surface;
+  -fx-border-color: -color-border;
+  -fx-border-width: 0 1 1 1;
+  -fx-background-radius: 0 0 10 10;
+  -fx-border-radius: 0 0 10 10;
+  -fx-padding: 12;
+}
+
+/* =========
+   TABLES
+   ========= */
+.table-view {
+  -fx-background-color: transparent;
+  -fx-border-color: -color-border;
+  -fx-border-radius: 10;
+  -fx-background-radius: 10;
+}
+.table-view .column-header-background {
+  -fx-background-color: linear-gradient(to bottom, #f3f6fb, #edf1f7);
+  -fx-background-insets: 0;
+  -fx-padding: 8 6;
+}
+.table-view .column-header, .table-view .filler  { -fx-border-color: -color-border; }
+
+.table-view .table-row-cell:odd      { -fx-background-color: #fbfdff; }
+.table-view .table-row-cell:selected { -fx-background-color: rgba(217,119,6,0.18); }
+
+/* =========
+   STATUS BAR
+   ========= */
+.statusbar {
+  -fx-background-color: #f6f7fb;
+  -fx-border-color: -color-border;
+  -fx-border-width: 1 0 0 0;
+  -fx-padding: 8 12;
+  -fx-font-size: 12px;
+  -fx-text-fill: -color-muted;
+}
+
+/* =========
+   BADGE
+   ========= */
+.badge {
+  -fx-background-color: rgba(217,119,6,0.14);
+  -fx-text-fill: -color-accent-2;
+  -fx-padding: 2 8;
+  -fx-background-radius: 999;
+  -fx-font-size: 11px;
+  -fx-font-weight: 600;
+}
+
+/* ========= STOCK BADGE (nuevo) ========= */
+.stock-badge {
+  -fx-background-color: #fff4e5;       /* fondo suave */
+  -fx-text-fill: #7c3d0a;              /* texto ámbar oscuro */
+  -fx-font-weight: 700;
+  -fx-padding: 6 12;
+  -fx-background-radius: 999;
+  -fx-border-color: #f0b86e;           /* borde cálido */
+  -fx-border-width: 1;
+  -fx-border-radius: 999;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 6, 0.2, 0, 2);
+  -fx-font-size: 13px;
+}
+
+/* Si usas .theme-warm, hereda perfecto; si algún día migras a otro tema, puedes retocar solo estos dos colores */
+/* Pulso corto */
+@keyframes pulseStock {
+  0%   { -fx-background-color: #fff1db; }
+  50%  { -fx-background-color: #ffe7c2; }
+  100% { -fx-background-color: #fff4e5; }
+}
+.stock-badge.pulse {
+  /* JavaFX no soporta @keyframes nativo, pero este bloque
+     lo dejamos por si usas WebView/CSS3. Para JavaFX,
+     podemos simular con Timeline en el controller. */
+}
+
+
+/* Versión alternativa si eliges tema TEAL (se activa sola con .theme-teal) */
+.theme-teal .stock-badge {
+  -fx-background-color: linear-gradient(to bottom, rgba(15,118,110,0.95), rgba(4,78,73,0.98));
+}
+
+/* ========= THEME: WARM CONTRAST ========= */
+.theme-warm {
+  -color-bg:        #f3eee8;  /* fondo principal más cálido */
+  -color-surface:   #fffdf9;  /* paneles / tarjetas */
+  -color-border:    #e2d7c9;
+  -color-text:      #1e293b;
+  -color-muted:     #6b7280;
+  -color-accent:    #b45309;  /* ámbar profundo */
+  -color-accent-2:  #92400e;
+  -color-highlight: #fde68a;  /* detalles amarillos suaves */
+}
+
+/* ======== LAYOUT GENERAL ======== */
+.root {
+  -fx-background-color: linear-gradient(to bottom right, #f7f2ec, #f2ece5);
+  -fx-font-family: "Segoe UI", "Inter", sans-serif;
+  -fx-text-fill: -color-text;
+}
+
+/* ======== TOOLBAR / TOP ======== */
+.tool-bar {
+  -fx-background-color: linear-gradient(to bottom, #fffaf3, #f6eee4);
+  -fx-border-color: #d4c7b6;
+  -fx-border-width: 0 0 1 0;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0.1, 0, 2);
+}
+.topbar-title {
+  -fx-font-size: 17px;
+  -fx-font-weight: bold;
+  -fx-text-fill: -color-text;
+}
+
+/* ======== TITLED PANES (SECCIONES) ======== */
+.titled-pane {
+  -fx-background-color: transparent;
+}
+
+.titled-pane > .title {
+  -fx-background-color: linear-gradient(to bottom, #fdf8f2, #f3ece5);
+  -fx-text-fill: -color-text;
+  -fx-font-weight: bold;
+  -fx-padding: 12 14;
+  -fx-border-color: #d7c8b6;
+  -fx-border-width: 1;
+  -fx-background-radius: 12 12 0 0;
+  -fx-border-radius: 12 12 0 0;
+}
+
+.titled-pane > *.content {
+  -fx-background-color: #fffdf9;
+  -fx-border-color: #d7c8b6;
+  -fx-border-width: 0 1 1 1;
+  -fx-background-radius: 0 0 12 12;
+  -fx-border-radius: 0 0 12 12;
+  -fx-padding: 14;
+}
+
+/* ========= TABLES (WARM) ========= */
+.table-view {
+  -fx-background-color: #fffaf5;
+  -fx-border-color: #d7c8b6;
+  -fx-border-radius: 12;
+  -fx-background-radius: 12;
+  -fx-padding: 6;
+  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0.12, 0, 2);
+}
+
+.table-view:focused {
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
+}
+
+/* Encabezado más compacto y alineado */
+.table-view .column-header-background {
+  -fx-background-color: linear-gradient(to bottom, #f6f1ea, #efe6dc);
+  -fx-background-insets: 0;
+  -fx-background-radius: 10 10 0 0;
+  -fx-border-color: #d7c8b6;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 4 6;
+}
+.table-view .column-header {
+  -fx-background-color: transparent;
+  -fx-size: 30px;         /* antes 36px */
+  -fx-padding: 0 6 0 6;
+  -fx-border-color: transparent;
+}
+.table-view .column-header .label {
+  -fx-font-weight: 700;
+  -fx-font-size: 12.5px;  /* más chico */
+  -fx-text-fill: #1e293b;
+}
+
+/* Celdas */
+.table-view .table-cell {
+  -fx-padding: 8 10;      /* más compacto */
+  -fx-border-color: transparent;
+  -fx-text-fill: #1e293b;
+}
+
+/* Filas */
+.table-view .table-row-cell {
+  -fx-background-insets: 0;
+  -fx-background-radius: 8;
+}
+.table-view .table-row-cell:odd {
+  -fx-background-color: #fefbf8;
+}
+.table-view .table-row-cell:even {
+  -fx-background-color: #fffaf5;
+}
+
+/* Hover fila */
+.table-view .table-row-cell:hover {
+  -fx-background-color: #f3ece5;
+}
+
+/* Selección elegante y alineada */
+.table-view .table-row-cell:selected {
+  -fx-background-color: linear-gradient(to right, rgba(180,83,9,0.18), rgba(180,83,9,0.10));
+  -fx-background-insets: 0;
+  -fx-background-radius: 8;
+  -fx-effect: none;
+}
+.table-view .table-row-cell:selected .table-cell {
+  -fx-text-fill: #1e293b;
+}
+
+/* Scrollbars a tono */
+.table-view .virtual-flow .scroll-bar:vertical .thumb,
+.table-view .virtual-flow .scroll-bar:horizontal .thumb {
+  -fx-background-color: #d7c8b6;
+  -fx-background-insets: 0;
+  -fx-background-radius: 8;
+}
+.table-view .virtual-flow .scroll-bar .track {
+  -fx-background-color: #efe6dc;
+  -fx-background-radius: 8;
+}
+
+/* Flechas de sort */
+.table-column > .arrow {
+  -fx-background-color: #92400e;
+}
+
+/* --- Corrige cabecera vacía de las tablas y aplica estilo warm --- */
+
+/* Oculta botón de menú de columnas (esquina superior derecha) */
+.table-view > .column-header-background > .show-hide-columns-button {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+  -fx-background-insets: 0;
+}
+.table-view > .column-header-background > .show-hide-columns-button > .arrow {
+  -fx-background-color: transparent;
+}
+
+/* Hace que el filler (zona vacía del header) tenga el mismo color */
+.table-view .column-header-background .filler {
+  -fx-background-color: linear-gradient(to bottom, #f6f1ea, #efe6dc);
+  -fx-background-insets: 0;
+  -fx-background-radius: 10 10 0 0;
+  -fx-border-color: #d7c8b6;
+  -fx-border-width: 0 0 1 0;
+}
+
+/* Evita que el drag header (cuando se arrastra una columna) tenga color feo */
+.table-view .column-drag-header {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+}
+/* === Centrar texto en tablas === */
+.table-view .cell {
+    -fx-alignment: CENTER;
+}
+
+/* Opcional: Encabezados centrados y más elegantes */
+.table-view .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* Ajuste del color para integrarse con tu tema warm */
+.table-view {
+    -fx-background-color: #faf6f1;
+    -fx-border-color: #d6c4a7;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: rgba(220, 200, 180, 0.25);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #d7bfa7;
+    -fx-text-fill: black;
+}
+
+/* TABLAS MÁS DELGADAS + FONDO ACORDE + TEXTO A LA IZQUIERDA */
+
+.theme-warm .compact-table {
+    -fx-background-color: #fdf6ec;
+    -fx-border-color: #e0cbb0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+/* Quita el borde feo gris por defecto */
+.theme-warm .compact-table > .virtual-flow > .corner {
+    -fx-background-color: transparent;
+}
+
+/* Cabecera más bajita y acorde al tema */
+.theme-warm .compact-table .column-header-background {
+    -fx-background-color: #f2e0c2;
+}
+
+.theme-warm .compact-table .column-header,
+.theme-warm .compact-table .column-header .label {
+    -fx-padding: 4 6 4 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+/* Filas más pequeñas (más “delgada” la tabla) */
+.theme-warm .compact-table .table-row-cell {
+    -fx-cell-size: 22;      /* antes seguramente era 26–28 */
+}
+
+/* Celdas: texto alineado a la izquierda, padding suave, tamaño chico */
+.theme-warm .compact-table .table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 6 0 6;
+    -fx-font-size: 11px;
+}
+/* Centrado visual de las tablas dentro del contenedor */
+.theme-warm .compact-table {
+    -fx-background-color: #fdf6ec;
+    -fx-border-color: #e0cbb0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 4, 0, 0, 1);
+}
+
+/* Asegura que el VBox que contiene la tabla se vea centrado */
+.theme-warm .titled-pane > .content > VBox {
+    -fx-alignment: CENTER;
+    -fx-spacing: 8;
+}

@@ -1,0 +1,22 @@
+# 📁 Carpetas que NO quiero subir
+data/
+reportes/
+InventarioIndherco/
+
+# 🛠️ Archivos de compilación (por si acaso)
+build/
+out/
+target/
+bin/
+obj/
+
+# 🔧 Archivos típicos que no deben subirse
+*.log
+*.tmp
+*.class
+*.db
+*.exe
+
+# 🔒 Config locales
+local.properties
+*.keystore
